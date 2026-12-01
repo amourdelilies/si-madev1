@@ -1,90 +1,94 @@
-<div class="w-full flex items-center justify-center p-4 md:p-8" style="min-height: calc(100vh - 40px);">
-    
-    <div class="w-full max-w-4xl bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden">
-        
-        <div class="p-6 bg-gradient-to-r from-gray-50 to-white border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <a href="{{ url('/pengaduan/riwayat') }}" class="p-2 bg-gray-100 text-gray-500 hover:text-gray-700 rounded-lg transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                </a>
+<div class="max-w-4xl mx-auto my-2">
+    <div class="sky-bezel">
+        <div class="sky-bezel-inner overflow-hidden">
+
+            <!-- HEADER TIKET -->
+            <div class="p-6 sm:p-7 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <a href="{{ route('pengaduan.riwayat') }}" class="w-9 h-9 bg-[#F6F8FB] border border-slate-200/80 text-[#0B1215] hover:bg-[#C8F963] rounded-full flex items-center justify-center transition font-bold text-sm">
+                        &larr;
+                    </a>
+                    <div>
+                        <span class="text-xs font-mono text-slate-400 block">Tiket #{{ str_pad((string) $pengaduan->id, 4, '0', STR_PAD_LEFT) }}</span>
+                        <h1 class="text-lg sm:text-xl font-bold text-[#0B1215]">Detail Laporan Pengaduan</h1>
+                    </div>
+                </div>
+
                 <div>
-                    <h2 class="text-lg font-bold text-gray-800">Detail Laporan Resmi</h2>
-                    <p class="text-xs text-gray-400 mt-0.5">ID Pengaduan: #{{ $pengaduan->id }}</p>
+                    @if($pengaduan->status === 'dikirim')
+                        <span class="inline-flex items-center px-3.5 py-1 text-xs font-bold rounded-full bg-sky-50 text-[#0A7CFF] border border-sky-200">● Dikirim</span>
+                    @elseif($pengaduan->status === 'diproses')
+                        <span class="inline-flex items-center px-3.5 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-700 border border-amber-200">● Sedang Diproses</span>
+                    @elseif($pengaduan->status === 'selesai')
+                        <span class="inline-flex items-center px-3.5 py-1 text-xs font-bold rounded-full bg-[#C8F963] text-[#0B1215]">✓ Selesai Ditangani</span>
+                    @else
+                        <span class="inline-flex items-center px-3.5 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-600">● {{ ucfirst($pengaduan->status) }}</span>
+                    @endif
                 </div>
             </div>
 
-         
-            <div>
+            <!-- ISI LAPORAN -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 space-y-6">
+                    <div>
+                        <span class="text-xs font-medium text-slate-400">/ Judul Laporan /</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B1215] mt-1">{{ $pengaduan->judul_pengaduan }}</h2>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-medium text-slate-400">/ Kronologi Lengkap /</span>
+                        <div class="text-sm text-slate-700 leading-relaxed mt-2 bg-[#F6F8FB] p-5 rounded-2xl border border-slate-200/70">
+                            {!! nl2br(e($pengaduan->deskripsi_pengaduan)) !!}
+                        </div>
+                    </div>
+
+                    @if($pengaduan->tindak_lanjut)
+                        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-5 space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-md bg-[#C8F963] text-[#0B1215] flex items-center justify-center text-[10px] font-bold">✓</span>
+                                <span class="text-xs font-bold text-[#0B1215] uppercase tracking-wider">Tanggapan Resmi Perangkat Desa</span>
+                            </div>
+                            <p class="text-sm text-slate-800 leading-relaxed pt-1">{!! nl2br(e($pengaduan->tindak_lanjut)) !!}</p>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- META TIKET -->
+                <div class="bg-[#F6F8FB] p-5 rounded-2xl border border-slate-200/70 space-y-4 self-start">
+                    <h3 class="text-xs font-bold text-[#0B1215] uppercase tracking-wider border-b border-slate-200/80 pb-2.5">Informasi Tiket</h3>
+
+                    <div>
+                        <p class="text-xs font-medium text-slate-400">Kategori</p>
+                        <p class="text-sm font-bold text-[#0B1215] mt-1 capitalize">{{ $pengaduan->kategori }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-medium text-slate-400">Waktu Pengajuan</p>
+                        <p class="text-sm font-mono font-semibold text-[#0B1215] mt-1">
+                            {{ $pengaduan->created_at->format('d M Y') }}
+                            <span class="text-slate-400 text-xs font-normal">({{ $pengaduan->created_at->format('H:i') }})</span>
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-medium text-slate-400">Pembaruan Terakhir</p>
+                        <p class="text-sm font-medium text-slate-700 mt-1">{{ $pengaduan->updated_at->diffForHumans() }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-[#F6F8FB] border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                <a href="{{ route('pengaduan.riwayat') }}" class="font-bold text-slate-600 hover:text-[#0B1215] transition">
+                    &larr; Kembali ke Daftar Riwayat
+                </a>
+
                 @if($pengaduan->status === 'dikirim')
-                    <span class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-100">● Dikirim</span>
-                @elseif($pengaduan->status === 'diproses')
-                    <span class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-700 border border-amber-100">● Sedang Diproses</span>
-                @elseif($pengaduan->status === 'selesai')
-                    <span class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-green-50 text-green-700 border border-green-100">● Selesai Ditangani</span>
-                @else
-                    <span class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-gray-50 text-gray-600 border border-gray-200">● {{ ucfirst($pengaduan->status) }}</span>
+                    <span class="text-xs text-slate-600 font-semibold bg-white px-3 py-1 rounded-full border border-slate-200 self-start sm:self-auto">
+                        Menunggu Tinjauan Perangkat Desa
+                    </span>
                 @endif
             </div>
-        </div>
-
-        <!-- Grid Informasi -->
-        <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-           
-            <div class="md:col-span-2 space-y-5">
-                <div>
-                    <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Judul Laporan</span>
-                    <h1 class="text-xl font-extrabold text-gray-900 mt-0.5">{{ $pengaduan->judul_pengaduan }}</h1>
-                </div>
-
-                <hr class="border-gray-100">
-
-                <div>
-                    <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Deskripsi Lengkap Kronologi</span>
-                    <p class="text-sm text-gray-600 leading-relaxed mt-2 bg-gray-50/50 p-4 rounded-xl border border-gray-100 whitespace-pre-line">
-                        {!! nl2br(e($pengaduan->deskripsi_pengaduan)) !!}
-                    </p>
-                </div>
-            </div>
-
-            <!-- Sisi Kanan: Meta-Data & Timeline Singkat (1 Kolom) -->
-            <div class="bg-gray-50/80 p-5 rounded-2xl border border-gray-100 space-y-4 self-start">
-                <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide border-b pb-2">Informasi Tiket</h3>
-                
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Kategori Laporan</label>
-                    <p class="text-xs font-semibold text-gray-700 mt-0.5 bg-white px-2.5 py-1.5 rounded-md border border-gray-100">{{ $pengaduan->kategori }}</p>
-                </div>
-
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Tanggal Pengajuan</label>
-                    <p class="text-xs font-semibold text-gray-700 mt-0.5 bg-white px-2.5 py-1.5 rounded-md border border-gray-100">
-                        {{ $pengaduan->created_at->format('d F Y') }} <span class="text-gray-400 text-[10px] font-normal">({{ $pengaduan->created_at->format('H:i') }} WITA)</span>
-                    </p>
-                </div>
-
-                <div>
-                    <label class="text-[10px] font-bold text-gray-400 uppercase">Pembaruan Terakhir</label>
-                    <p class="text-xs font-semibold text-gray-500 mt-0.5">
-                        {{ $pengaduan->updated_at->diffForHumans() }}
-                    </p>
-                </div>
-            </div>
 
         </div>
-
-        <!-- Footer Aksi -->
-        <div class="px-6 py-4 bg-gray-50/40 border-t border-gray-100 flex items-center justify-between text-xs">
-            <a href="{{ url('/pengaduan/riwayat') }}" class="font-bold text-gray-500 hover:text-gray-700 transition flex items-center gap-1">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                Kembali ke Daftar Riwayat
-            </a>
-            
-            <!-- Tempat Masa Depan untuk tombol "Batalkan Pengaduan" jika status masih dikirim -->
-            @if($pengaduan->status === 'dikirim')
-                <span class="text-[11px] text-amber-600 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-100">Menunggu Verifikasi Perangkat Desa</span>
-            @endif
-        </div>
-
     </div>
 </div>

@@ -8,10 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('pengajuan_surat', function (Blueprint $table) {
-            // Kita tambahkan kolom text/json setelah kolom keperluan
-            $table->text('data_kustom')->nullable()->after('keperluan');
-        });
+        if (! Schema::hasColumn('pengajuan_surat', 'data_kustom')) {
+            Schema::table('pengajuan_surat', function (Blueprint $table) {
+                $table->text('data_kustom')->nullable()->after('keperluan');
+            });
+        }
     }
 
     public function down(): void

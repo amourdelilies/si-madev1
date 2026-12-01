@@ -136,8 +136,9 @@ Forms\Components\FileUpload::make('foto_penerimaan_warga')
                     ->label('Metode')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'admin' => 'success', // Hijau untuk Top-Down dari Admin
-                        'warga' => 'info',    // Biru untuk Bottom-Up dari Warga
+                        'admin' => 'success',
+                        'warga' => 'info',
+                        default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
@@ -146,6 +147,7 @@ Forms\Components\FileUpload::make('foto_penerimaan_warga')
                         'disetujui' => 'primary',
                         'disalurkan' => 'success',
                         'ditolak' => 'danger',
+                        default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Tanggal')

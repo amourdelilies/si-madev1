@@ -18,10 +18,9 @@ class CreatePengaduan extends Component
     // public $foto;
 
     protected $rules = [
-        'judul_pengaduan' => 'required|min:8|max:150',
-        'kategori' => 'required',
-        'deskripsi_pengaduan' => 'required|min:15',
-        // 'foto' => 'nullable|image|max:2048',
+        'judul_pengaduan' => 'required|string|min:8|max:150',
+        'kategori' => 'required|in:infrastruktur,kebersihan,pelayanan,keamanan',
+        'deskripsi_pengaduan' => 'required|string|min:15|max:2000',
     ];
 
     public function simpanPengaduan()

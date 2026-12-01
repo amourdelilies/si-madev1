@@ -24,6 +24,7 @@ class Penduduk extends Model
         'status_perkawinan',
         'pekerjaan',
         'alamat',
+        'nomor_telepon',
         'foto_ktp',
         'foto_kk',
         'is_aktif',

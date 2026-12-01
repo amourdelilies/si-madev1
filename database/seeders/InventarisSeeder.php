@@ -9,11 +9,7 @@ class InventarisSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Kosongkan tabel terlebih dahulu untuk menghindari bentrok data kembar
-        DB::table('inventaris')->truncate();
-
-        // 2. Suntik data baru secara massal
-        DB::table('inventaris')->insert([
+        $items = [
             [
                 'kode_barang' => 'INV/SMD/2026/001',
                 'nama_barang' => 'Laptop ASUS ExpertBook',
@@ -164,6 +160,13 @@ class InventarisSeeder extends Seeder
                 'catatan' => 'Mesin mati total akibat terendam lumpur banjir',
                 'created_at' => now(), 'updated_at' => now()
             ],
-        ]);
+        ];
+
+        foreach ($items as $item) {
+            DB::table('inventaris')->updateOrInsert(
+                ['kode_barang' => $item['kode_barang']],
+                $item
+            );
+        }
     }
 }

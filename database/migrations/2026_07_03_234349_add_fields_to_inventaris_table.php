@@ -8,16 +8,27 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('inventaris', function (Blueprint $table) {
-            // Menambahkan field esensial baru tanpa menghapus kolom lama kamu
-            $table->string('kode_barang')->unique()->after('id'); // Kode Unik untuk QR Code
-            $table->string('foto_barang')->nullable()->after('kategori'); // Foto Fisik
-            $table->string('merek_spesifikasi')->nullable()->after('foto_barang'); // Spesifikasi Barang
-            
-            // Kolom administrasi & audit aset desa
-            $table->string('penanggung_jawab')->after('lokasi'); 
-            $table->string('sumber_perolehan')->after('penanggung_jawab'); 
-            $table->date('tanggal_pengadaan')->after('sumber_perolehan'); 
-            $table->text('catatan')->nullable()->after('tanggal_pengadaan'); 
+            if (! Schema::hasColumn('inventaris', 'kode_barang')) {
+                $table->string('kode_barang')->unique()->after('id');
+            }
+            if (! Schema::hasColumn('inventaris', 'foto_barang')) {
+                $table->string('foto_barang')->nullable()->after('kategori');
+            }
+            if (! Schema::hasColumn('inventaris', 'merek_spesifikasi')) {
+                $table->string('merek_spesifikasi')->nullable()->after('foto_barang');
+            }
+            if (! Schema::hasColumn('inventaris', 'penanggung_jawab')) {
+                $table->string('penanggung_jawab')->after('lokasi');
+            }
+            if (! Schema::hasColumn('inventaris', 'sumber_perolehan')) {
+                $table->string('sumber_perolehan')->after('penanggung_jawab');
+            }
+            if (! Schema::hasColumn('inventaris', 'tanggal_pengadaan')) {
+                $table->date('tanggal_pengadaan')->after('sumber_perolehan');
+            }
+            if (! Schema::hasColumn('inventaris', 'catatan')) {
+                $table->text('catatan')->nullable()->after('tanggal_pengadaan');
+            }
         });
     }
 

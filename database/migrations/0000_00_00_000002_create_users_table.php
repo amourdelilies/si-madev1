@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['master_admin', 'admin_desa', 'penduduk']);
+            $table->enum('role', ['master_admin', 'admin_desa', 'penduduk'])->default('admin_desa');
             
             $table->foreignId('desa_id')->nullable()->constrained('desa')->onDelete('set null');
             $table->boolean('is_verified')->default(false);
@@ -21,10 +21,17 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('users');
     }
 };

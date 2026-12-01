@@ -1,81 +1,87 @@
-<div style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-    
-    @if (session()->has('message'))
-        <div style="background-color: #10b981; color: white; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
-            {{ session('message') }}
-        </div>
-    @endif
-
-    <form wire:submit.prevent="kirimPermohonan">
-        <h3 style="font-weight: bold; color: #1e293b; margin-bottom: 20px;">🔸 FORMULIR PERMOHONAN SURAT</h3>
-
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
-            <!-- Pilih Jenis Surat -->
-            <div>
-                <label style="font-weight: 600; font-size: 0.875rem; color: #475569;">Pilih Jenis Surat *</label>
-                <select wire:model.live="jenis_surat_id" style="width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" required>
-                    <option value="">-- Pilih Jenis Surat --</option>
-                    @foreach($daftarJenisSurat as $surat)
-                        <option value="{{ $surat->id }}">{{ $surat->nama_surat }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Keperluan -->
-            <div>
-                <label style="font-weight: 600; font-size: 0.875rem; color: #475569;">Keperluan / Alasan Pengajuan *</label>
-                <input type="text" wire:model="keperluan" style="width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" placeholder="Contoh: Syarat membuat KUR" required>
-            </div>
-        </div>
-
-        <!-- ================================================================= -->
-        <!-- 🌟 FORM DINAMIS: OTOMATIS MUNCUL JIKA WARGA MEMILIH OPSI SKU 🌟 -->
-        <!-- ================================================================= -->
-        @if($currentSlug === 'surat-keterangan-usaha-sku')
-            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                <h4 style="font-weight: 700; font-size: 0.85rem; color: #0f172a; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">
-                    📋 Detail Informasi Usaha Resmi (SKU)
-                </h4>
-                
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
-                    <div>
-                        <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Nama Usaha *</label>
-                        <input type="text" wire:model="data_kustom.nama_usaha" style="width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Contoh: Toko Sembako Melati" required>
-                    </div>
-                    
-                    <div>
-                        <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Jenis Usaha / Sektor *</label>
-                        <input type="text" wire:model="data_kustom.jenis_usaha" style="width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Contoh: Perdagangan Sembako" required>
-                    </div>
-                    
-                    <div style="grid-column: span 2;">
-                        <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Alamat Lengkap Fisik Usaha *</label>
-                        <input type="text" wire:model="data_kustom.alamat_usaha" style="width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="Contoh: Banjar Dinas Semeton, Desa Badung" required>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Upload Persyaratan Khusus SKU -->
-            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                <p style="font-weight: 600; font-size: 0.85rem; color: #334155; margin-bottom: 12px;">📎 Unggah Dokumen Persyaratan Wajib (Maks. 2MB)</p>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
-                    <div>
-                        <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Foto Fisik Tempat Usaha *</label>
-                        <input type="file" wire:model="foto_usaha" style="margin-top: 4px;" required>
-                    </div>
-                    <div>
-                        <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Nota Pembelian Bahan Usaha *</label>
-                        <input type="file" wire:model="nota_bahan" style="margin-top: 4px;" required>
-                    </div>
-                </div>
+<div class="sky-bezel">
+    <div class="sky-bezel-inner p-6 sm:p-8 space-y-5">
+        @if (session()->has('message'))
+            <div class="p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl text-sm font-medium">
+                {{ session('message') }}
             </div>
         @endif
 
-        <!-- Tombol Kirim -->
-        <div style="text-align: right;">
-            <button type="submit" style="background-color: #f97316; color: white; padding: 10px 24px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer;">
-                Kirim Pengajuan Surat
-            </button>
-        </div>
-    </form>
+        <form wire:submit.prevent="kirimPermohonan" class="space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <span class="text-xs text-slate-400 font-medium block mb-0.5">/ Pengajuan Daring /</span>
+                <h3 class="text-lg font-bold text-[#0B1215]">Formulir Permohonan Surat</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Jenis Surat <span class="text-rose-500">*</span></label>
+                    <select wire:model.live="jenis_surat_id" required
+                        class="w-full rounded-xl border-slate-200 bg-[#F6F8FB] focus:bg-white px-4 py-2.5 text-sm">
+                        <option value="">-- Pilih Jenis Surat --</option>
+                        @foreach($daftarJenisSurat as $surat)
+                            <option value="{{ $surat->id }}">{{ $surat->nama_surat }}</option>
+                        @endforeach
+                    </select>
+                    @error('jenis_surat_id') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Keperluan / Alasan Pengajuan <span class="text-rose-500">*</span></label>
+                    <input type="text" wire:model="keperluan" placeholder="Contoh: Syarat membuat KUR" required
+                        class="w-full rounded-xl border-slate-200 bg-[#F6F8FB] focus:bg-white px-4 py-2.5 text-sm placeholder:text-slate-400">
+                    @error('keperluan') <span class="text-xs text-rose-600 mt-1 block">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            @if($currentSlug === 'surat-keterangan-usaha-sku')
+                <div class="bg-[#F6F8FB] border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                    <h4 class="text-xs font-bold text-[#0B1215] uppercase tracking-wider">Detail Informasi Usaha (SKU)</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Usaha <span class="text-rose-500">*</span></label>
+                            <input type="text" wire:model="data_kustom.nama_usaha" placeholder="Contoh: Toko Sembako Melati" required
+                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Usaha / Sektor <span class="text-rose-500">*</span></label>
+                            <input type="text" wire:model="data_kustom.jenis_usaha" placeholder="Contoh: Perdagangan Sembako" required
+                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Lengkap Fisik Usaha <span class="text-rose-500">*</span></label>
+                            <input type="text" wire:model="data_kustom.alamat_usaha" placeholder="Contoh: Banjar Dinas Semeton, Desa Badung" required
+                                class="w-full rounded-xl border-slate-200 bg-white px-3.5 py-2 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#F6F8FB] border border-slate-200/80 rounded-2xl p-5 space-y-3">
+                    <p class="text-xs font-bold text-[#0B1215] uppercase tracking-wider">Unggah Dokumen Persyaratan Wajib (Maks. 2MB)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <label class="block text-xs font-bold text-[#0B1215] mb-1.5">Foto Fisik Tempat Usaha <span class="text-rose-500">*</span></label>
+                            <input type="file" wire:model="foto_usaha" accept=".jpg,.jpeg,.png" required
+                                class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#F6F8FB] file:text-[#0B1215] hover:file:bg-[#C8F963]">
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                            <label class="block text-xs font-bold text-[#0B1215] mb-1.5">Nota Pembelian Bahan Usaha <span class="text-rose-500">*</span></label>
+                            <input type="file" wire:model="nota_bahan" accept=".jpg,.jpeg,.png" required
+                                class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#F6F8FB] file:text-[#0B1215] hover:file:bg-[#C8F963]">
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <div class="flex justify-end pt-2">
+                <button type="submit"
+                    class="px-6 py-3 bg-[#0B1215] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold rounded-full shadow-xs transition cursor-pointer inline-flex items-center gap-2">
+                    <span>Kirim Pengajuan Surat</span>
+                    <span class="w-4 h-4 rounded-full bg-[#C8F963] text-[#0B1215] inline-flex items-center justify-center text-[10px]">↗</span>
+                </button>
+            </div>
+        </form>
+    </div>
 </div>

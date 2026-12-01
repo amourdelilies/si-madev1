@@ -3,7 +3,7 @@
     <div style="text-align: center; border-bottom: 3px double #000; padding-bottom: 12px; margin-bottom: 20px;">
         <h3 style="margin: 0; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 0.05em; font-weight: 800;">Pemerintah Kabupaten Badung</h3>
         <h2 style="margin: 2px 0; text-transform: uppercase; font-size: 1.3rem; font-weight: 900; color: #0f172a;">Kecamatan Kuta Selatan</h2>
-        <h1 style="margin: 0; text-transform: uppercase; font-size: 1.4rem; font-weight: 900; color: #d97706;">Kantor Kepala Desa Badung</h1>
+        <h1 style="margin: 0; text-transform: uppercase; font-size: 1.4rem; font-weight: 900; color: #047857;">Kantor Kepala Desa Badung</h1>
         <p style="margin: 4px 0 0 0; font-size: 0.75rem; color: #64748b; font-style: italic;">Jl. Raya Kampus Unud, Bukit Jimbaran, Badung, Bali - 80361</p>
     </div>
 

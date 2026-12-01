@@ -6,5 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class DokumenSurat extends Model
 {
-    //
+    protected $table = 'dokumen_surat';
+    protected $guarded = [];
 }

@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('bantuan_lumbung_desa', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('bantuan_lumbung_desa')) {
+            Schema::create('bantuan_lumbung_desa', function (Blueprint $table) {
+                $table->id();
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('bantuan_lumbung_desas');
+        // Dibiarkan kosong agar tidak bentrok dengan 0000_00_00_000012
     }
 };

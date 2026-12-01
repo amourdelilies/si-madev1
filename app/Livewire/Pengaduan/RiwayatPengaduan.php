@@ -20,10 +20,11 @@ class RiwayatPengaduan extends Component
         $semuaPengaduan = collect();
 
         if ($dataPenduduk) {
-            // Mengambil SEMUA data menggunakan paginate, bukan get() biasa
             $semuaPengaduan = Pengaduan::where('penduduk_id', $dataPenduduk->id)
                 ->latest()
-                ->paginate(10); // Menampilkan 10 data per halaman
+                ->paginate(10);
+        } else {
+            $semuaPengaduan = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 10);
         }
 
         return view('livewire.pengaduan.riwayat-pengaduan', [

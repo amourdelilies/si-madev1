@@ -42,12 +42,12 @@ class PengajuanSuratResource extends Resource
 
                         Forms\Components\Placeholder::make('bukti_pendukung')
                             ->label('Dokumen Persyaratan Wajib (Berkas Warga)')
-                            ->content(fn ($record) => 
-                                $record && $record->bukti_pendukung 
+                            ->content(fn ($record) =>
+                                $record && $record->bukti_pendukung
                                     ? new \Illuminate\Support\HtmlString(
-                                        collect(json_decode($record->bukti_pendukung, true))
-                                            ->map(function($path, $key) use ($record) {
-                                                $labelName = match($key) {
+                                        collect(json_decode($record->bukti_pendukung, true) ?? [])
+                                            ->map(function ($path, $key) use ($record) {
+                                                $labelName = match ($key) {
                                                     'rekomendasi_banjar' => 'SURAT_PENGANTAR',
                                                     'pengantar_rt'       => 'SURAT_PENGANTAR_RT_RW',
                                                     'foto_usaha'         => 'FOTO_FISIK_TEMPAT_USAHA',
@@ -58,20 +58,21 @@ class PengajuanSuratResource extends Resource
                                                     'surat_rs'           => 'SURAT_KETERANGAN_MEDIS',
                                                     'akta_kematian'      => 'SCAN_AKTA_KEMATIAN',
                                                     'surat_bidan'        => 'SURAT_LAHIR_BIDAN_RS',
-                                                    default              => strtoupper($key)
+                                                    default              => strtoupper((string) $key),
                                                 };
 
-                                                $namaWarga = ($record && $record->penduduk) ? str_replace(' ', '_', $record->penduduk->nama_lengkap) : 'WARGA';
-                                                $downloadName = $namaWarga . '-' . $labelName;
+                                                $safeLabel = e(str_replace('_', ' ', $labelName));
+                                                $viewUrl = e(route('dokumen.pengajuan.bukti', ['pengajuan' => $record->id, 'key' => $key]));
+                                                $downloadUrl = e(route('dokumen.pengajuan.bukti', ['pengajuan' => $record->id, 'key' => $key, 'download' => 1]));
 
                                                 return "
                                                     <div style='background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 12px;'>
                                                         <div style='font-weight: 700; font-size: 0.75rem; color: #4b5563; letter-spacing: 0.05em; text-transform: uppercase;'>
-                                                            " . str_replace('_', ' ', $labelName) . "
+                                                            {$safeLabel}
                                                         </div>
                                                         <div style='margin-top: 8px; display: flex; gap: 12px;'>
-                                                            <a href='" . asset('storage/' . $path) . "' target='_blank' style='display: inline-block; padding: 4px 12px; background-color: #3b82f6; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Lihat Dokumen</a>
-                                                            <a href='" . asset('storage/' . $path) . "' download='" . $downloadName . "' style='display: inline-block; padding: 4px 12px; background-color: #10b981; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Unduh Dokumen</a>
+                                                            <a href='{$viewUrl}' target='_blank' rel='noopener' style='display: inline-block; padding: 4px 12px; background-color: #3b82f6; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Lihat Dokumen</a>
+                                                            <a href='{$downloadUrl}' style='display: inline-block; padding: 4px 12px; background-color: #10b981; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Unduh Dokumen</a>
                                                         </div>
                                                     </div>
                                                 ";
@@ -186,21 +187,17 @@ class PengajuanSuratResource extends Resource
                         ];
 
                         $pdf = Pdf::loadView($templatePath, $dataUntukPdf)->setPaper('a4', 'portrait');
-                        $namaFile = strtoupper(str_replace('-', '_', $record->jenisSurat->slug ?? 'STANDAR')) . "-{$tahun}-" . sprintf("%03d", $urutanSurat) . ".pdf";
-                        
-                        $publicPath = public_path('surat_keluar');
-                        if (!file_exists($publicPath)) {
-                            mkdir($publicPath, 0755, true);
-                        }
+                        $namaFile = strtoupper(str_replace('-', '_', $record->jenisSurat->slug ?? 'STANDAR')) . "-{$tahun}-" . sprintf('%03d', $urutanSurat) . '.pdf';
+                        $pathSimpan = "surat_keluar/{$namaFile}";
 
-                        file_put_contents($publicPath . '/' . $namaFile, $pdf->output());
-                        $pathSimpan = "surat_keluar/" . $namaFile;
+                        \Illuminate\Support\Facades\Storage::disk('local')->put($pathSimpan, $pdf->output());
 
                         $record->update([
                             'status'         => 'disetujui',
                             'nomor_surat'    => $nomorOtomatis,
                             'jalur_pdf'      => $pathSimpan,
-                            'disetujui_pada' => $now
+                            'diproses_oleh'  => \Filament\Facades\Filament::auth()->id(),
+                            'disetujui_pada' => $now,
                         ]);
 
                         \Filament\Notifications\Notification::make()
@@ -209,6 +206,14 @@ class PengajuanSuratResource extends Resource
                             ->success()
                             ->send();
                     }),
+
+                Action::make('unduh_pdf')
+                    ->label('Unduh PDF')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('success')
+                    ->visible(fn ($record) => filled($record->jalur_pdf))
+                    ->url(fn ($record) => route('dokumen.pengajuan.surat', ['pengajuan' => $record->id, 'download' => 1]))
+                    ->openUrlInNewTab(),
             ]);
     }
 

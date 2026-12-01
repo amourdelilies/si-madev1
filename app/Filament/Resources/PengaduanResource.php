@@ -53,9 +53,9 @@ class PengaduanResource extends Resource
                             ->label('Isi/Deskripsi Laporan')
                             ->rows(5)
                             ->disabled()
-                            ->columnSpanFull(), // Biar memanjang penuh ke kanan
+                            ->columnSpanFull(), 
                     ])
-                    ->columns(2), // Membagi layout section ini menjadi 2 kolom
+                    ->columns(2), 
 
                 Forms\Components\Section::make('Proses & Tindak Lanjut Admin')
                     ->description('Bagian khusus perangkat desa untuk mengubah status dan memberikan tanggapan.')
@@ -82,8 +82,7 @@ class PengaduanResource extends Resource
                                 if (!$record) {
                                     return new \Illuminate\Support\HtmlString("Terakhir ditangani oleh : <strong>Belum ditangani (Data Baru)</strong>");
                                 }
-                                $namaAdmin = $record->penanggungJawab?->name ?? 'Belum ditangani (Tidak ada)';
-                                // Kita gabungkan Label dan Konten menggunakan tag HTML strong agar tebal
+                                $namaAdmin = e($record->penanggungJawab?->name ?? 'Belum ditangani (Tidak ada)');
                                 return new \Illuminate\Support\HtmlString("Terakhir ditangani oleh : <strong>{$namaAdmin}</strong>");
                             }),
                     ])
@@ -108,6 +107,7 @@ class PengaduanResource extends Resource
                         'kebersihan' => 'success',
                         'pelayanan' => 'info',
                         'keamanan' => 'danger',
+                        default => 'gray',
                     })
                     ->formatStateUsing(fn ($state) => ucfirst($state)),
                 Tables\Columns\TextColumn::make('status')
@@ -148,12 +148,9 @@ class PengaduanResource extends Resource
     }
     public static function getNavigationBadge(): ?string
     {
-        // Menghitung otomatis pengaduan yang statusnya masih 'pending' atau 'baru'
-        // Silakan sesuaikan 'status' dan 'pending' dengan nama kolom & value di database kamu ya!
-        return static::getModel()::where('status', 'pending')->count() ?: null;
+        return static::getModel()::where('status', 'dikirim')->count() ?: null;
     }
 
-    // 🌟 FIX: Mengatur warna badge menjadi merah (danger) agar menarik perhatian admin
     public static function getNavigationBadgeColor(): ?string
     {
         return 'danger'; 

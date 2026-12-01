@@ -25,7 +25,7 @@ class InventarisResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('📌 Identitas & Spesifikasi Aset')
+                Forms\Components\Section::make('Identitas & Spesifikasi Aset')
                     ->schema([
                         Forms\Components\TextInput::make('kode_barang')
                             ->required()
@@ -42,7 +42,7 @@ class InventarisResource extends Resource
                             ->label('Merek / Spesifikasi (Opsional)'),
                     ])->columns(2),
 
-                Forms\Components\Section::make('📊 Manajemen Kuantitas & Lokasi')
+                Forms\Components\Section::make('Manajemen Kuantitas & Lokasi')
                     ->schema([
                         Forms\Components\TextInput::make('jumlah')
                             ->numeric()
@@ -59,7 +59,7 @@ class InventarisResource extends Resource
                             ->label('Lokasi Penyimpanan'),
                     ])->columns(3),
 
-                Forms\Components\Section::make('🔒 Manajemen Pengadaan & Penanggung Jawab')
+                Forms\Components\Section::make(' Manajemen Pengadaan & Penanggung Jawab')
                     ->schema([
                         Forms\Components\TextInput::make('penanggung_jawab')
                             ->required()
