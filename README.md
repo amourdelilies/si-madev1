@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SI-MADE — Sistem Informasi Manajemen Desa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SI-MADE** adalah platform layanan administrasi dan manajemen sumber daya desa berbasis web yang menghubungkan **Portal Mandiri Warga** dengan **Panel Perangkat Desa** secara terintegrasi, aman, dan transparan.
 
-## About Laravel
+🔗 **Live Production Demo:** [https://si-madev1.vercel.app](https://si-madev1.vercel.app)  
+📘 **Dokumentasi Teknis Lengkap:** [DOKUMENTASI_SISTEM.md](./DOKUMENTASI_SISTEM.md)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Portal Mandiri Warga (`/login` & `/warga/dashboard`)
+- **Registrasi Kependudukan Mandiri**: Pendaftaran akun menggunakan validasi 16 digit NIK & Nomor KK, pembuatan password pribadi terenkripsi, serta unggah KTP & KK ke penyimpanan privat.
+- **Permohonan 8+ Jenis Surat Dinamis**: Formulir pintar yang menyesuaikan kolom input dan syarat unggahan secara otomatis untuk:
+  - Surat Keterangan Usaha (SKU)
+  - Surat Keterangan Tidak Mampu (SKTM)
+  - Surat Keterangan Domisili
+  - Surat Pengantar SKCK
+  - Surat Pindah Domisili
+  - Surat Keterangan Kematian, Kelahiran, & Ahli Waris
+- **Unduh Surat PDF Resmi Ber-TTE**: Begitu pengajuan disetujui perangkat desa, surat resmi berpenomoran otomatis siap dilihat dan diunduh dalam format PDF dari rumah.
+- **Aspirasi & Pengaduan Warga**: Pelaporan kendala infrastruktur, kebersihan, pelayanan, dan keamanan lengkap dengan pelacakan status tiket serta tanggapan resmi perangkat desa.
+- **Transparansi Lumbung Desa**: Pemantauan riwayat penerimaan bantuan sosial dan ketahanan pangan desa.
+- **Keamanan Akun & Privasi (UCD)**: Penyamaran (*masking*) Nomor KK di layar, fitur ubah password mandiri, wajib ganti password sementara (*first-login*), dan pemulihan password via email atau kantor desa.
 
-## Learning Laravel
+### 2. Panel Perangkat Desa / Admin (`/admin`)
+- **Dashboard Statistik Real-Time**: Pemantauan jumlah penduduk terdaftar, warga aktif, dan permohonan surat masuk.
+- **Manajemen & Verifikasi Penduduk**: Pemeriksaan berkas KTP/KK privat, aktivasi status warga, serta fitur **Reset Password Warga** sekali klik untuk pelayanan di kantor desa.
+- **Otomasi Penerbitan Surat PDF**: Pratinjau draf surat dan penerbitan otomatis nomor surat resmi (format Romawi/kode klasifikasi) menjadi dokumen PDF A4.
+- **Tindak Lanjut Pengaduan**: Pembaruan status penanganan aduan dan pengiriman tanggapan resmi perangkat desa.
+- **Manajemen Inventaris Aset ber-QR Code**: Pencatatan aset fisik desa dilengkapi cetak stiker label QR Code (satuan maupun cetak massal).
+- **Distribusi Bantuan Lumbung Desa**: Pencatatan penyaluran bantuan pangan/sosial beserta dokumentasi penyerahan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Lapisan | Teknologi |
+| :--- | :--- |
+| **Backend Framework** | Laravel 12 (PHP 8.4) |
+| **Portal Interaktif Warga** | Laravel Livewire 3 + Alpine.js |
+| **Panel Admin Desa** | Filament Panel v3 |
+| **Styling & UI** | Tailwind CSS v4 (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) |
+| **Generator Dokumen & QR** | `barryvdh/laravel-dompdf` & `simplesoftwareio/simple-qrcode` |
+| **Cloud Hosting & Database** | Vercel Serverless (`vercel-php@0.8.0`) + TiDB Cloud Serverless MySQL (TLS/SSL) |
+| **Pengujian Otomatis** | PHPUnit 12 (Feature & Security Test Suite) |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Akun Demo Pengujian
 
-```bash
-composer require laravel/boost --dev
+### Portal Mandiri Warga (`/login`)
+- **NIK**: `5102021708997062`
+- **Password**: `Warga123!`
 
-php artisan boost:install
-```
+### Panel Admin Desa (`/admin/login`)
+- **Email**: `admin.demo@desa.id`
+- **Password**: `admin12345`
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Instalasi & Menjalankan di Lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone repository & pasang dependensi**
+   ```bash
+   git clone https://github.com/amourdelilies/si-madev1.git
+   cd si-madev1
+   composer install
+   npm install && npm run build
+   ```
 
-## Code of Conduct
+2. **Konfigurasi environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan koneksi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada file `.env`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Jalankan migrasi, seeder, & storage link**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
 
-## Security Vulnerabilities
+4. **Nyalakan server lokal**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi di `http://127.0.0.1:8000`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. **Jalankan pengujian otomatis**
+   ```bash
+   php artisan test
+   ```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Lisensi
+
+Proyek ini dikembangkan untuk transformasi layanan administrasi desa digital dan dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT).
