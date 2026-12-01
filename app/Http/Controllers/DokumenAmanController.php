@@ -86,6 +86,25 @@ class DokumenAmanController extends Controller
                 : response()->file($legacyPublicFile);
         }
 
+        // Regenerasi otomatis PDF dari database jika berada di lingkungan serverless (/tmp ter-reset)
+        if (in_array(strtolower((string) $pengajuan->status), ['disetujui', 'selesai'], true)) {
+            \Carbon\Carbon::setLocale('id');
+            $tanggalCetak = \Carbon\Carbon::parse($pengajuan->disetujui_pada ?? $pengajuan->updated_at ?? now())->translatedFormat('d F Y');
+
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('surat.template_master', [
+                'nomor_surat'   => $pengajuan->nomor_surat ?? ('470/' . str_pad((string) $pengajuan->id, 3, '0', STR_PAD_LEFT) . '/SRT/' . date('Y')),
+                'warga'         => $pengajuan->penduduk,
+                'data_surat'    => is_string($pengajuan->data_kustom) ? (json_decode($pengajuan->data_kustom, true) ?? []) : [],
+                'tanggal_cetak' => $tanggalCetak,
+                'record'        => $pengajuan,
+                'tte_kades'     => true,
+            ])->setPaper('a4', 'portrait');
+
+            return $request->boolean('download')
+                ? $pdf->download($filename)
+                : $pdf->stream($filename);
+        }
+
         abort(404, 'File PDF tidak ditemukan di penyimpanan server.');
     }
 

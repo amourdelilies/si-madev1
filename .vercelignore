@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
+/database/database.sqlite
+/tests
+/.git
+.env
+.env.*
+Dockerfile
+docker
+render.yaml
