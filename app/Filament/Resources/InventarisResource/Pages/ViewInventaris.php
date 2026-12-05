@@ -15,7 +15,7 @@ class ViewInventaris extends ViewRecord
         return [
             Actions\EditAction::make(),
             
-            // 🖨️ Tombol Cetak Label Fisik Terintegrasi Route PDF kita
+            // Tombol Cetak Label Fisik Terintegrasi Route PDF kita
             Actions\Action::make('print_label')
                 ->label('Cetak Label Fisik')
                 ->icon('heroicon-o-printer')

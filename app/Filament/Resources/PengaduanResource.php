@@ -31,6 +31,7 @@ class PengaduanResource extends Resource
             ->schema([
                 // Kita bagi form menjadi 2 kolom menggunakan Component Card/Section agar rapi
                 Forms\Components\Section::make('Detail Pengaduan Warga')
+                    ->icon('heroicon-o-chat-bubble-left-right')
                     ->description('Informasi lengkap mengenai laporan yang dikirimkan oleh warga.')
                     ->schema([
                         Forms\Components\Select::make('penduduk_id')
@@ -58,6 +59,7 @@ class PengaduanResource extends Resource
                     ->columns(2), 
 
                 Forms\Components\Section::make('Proses & Tindak Lanjut Admin')
+                    ->icon('heroicon-o-clipboard-document-check')
                     ->description('Bagian khusus perangkat desa untuk mengubah status dan memberikan tanggapan.')
                     ->schema([
                         Forms\Components\Select::make('status')

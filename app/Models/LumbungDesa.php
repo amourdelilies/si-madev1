@@ -9,7 +9,7 @@ class LumbungDesa extends Model
 {
     use HasFactory;
 
-    // 🟢 KUNCI UTAMA: Memaksa Laravel menembak tabel tunggal tanpa akhiran 's'
+    // Memaksa Laravel menggunakan nama tabel tunggal tanpa akhiran 's'
     protected $table = 'lumbung_desa';
 
     // Isi array ini sesuai dengan kolom-kolom yang ada di tabel master lumbung_desa-mu

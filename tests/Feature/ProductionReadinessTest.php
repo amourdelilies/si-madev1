@@ -294,7 +294,7 @@ class ProductionReadinessTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->get(route('login'))->assertOk()->assertSee('Akun Warga');
-        $this->get(route('registrasi'))->assertOk()->assertSee('Pendaftaran Penduduk');
+        $this->get(route('registrasi'))->assertOk()->assertSee('Pendaftaran Warga Baru');
         $this->get(route('password.lupa'))->assertOk()->assertSee('Lupa Password Warga');
 
         $warga = User::create([

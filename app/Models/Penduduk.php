@@ -12,7 +12,7 @@ class Penduduk extends Model
     // Nama tabel di database Anda (pastikan sesuai, misal 'penduduk')
     protected $table = 'penduduk'; 
 
-    // 🌟 PERBAIKAN: Pastikan 'user_id' didaftarkan di baris paling atas $fillable
+    // Pastikan 'user_id' terdaftar pada $fillable
     protected $fillable = [
         'user_id', 
         'nik',

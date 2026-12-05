@@ -11,7 +11,7 @@ class BantuanLumbungDesa extends Model
 
     protected $table = 'bantuan_lumbung_desa';
 
-    // 🟢 WAJIB MASUKKAN SEMUA KOLOM BARU DI SINI:
+    // Daftar kolom yang diizinkan untuk mass assignment:
     protected $fillable = [
         'penduduk_id',       // ID Penerima Warga
         'nama_barang',       // Kolom input teks manual baru

@@ -20,7 +20,7 @@ class StatsOverview extends BaseWidget
         // 2. Menghitung penduduk yang status domisili aktif
         $pendudukAktif = Penduduk::where('is_aktif', true)->count();
 
-        // 3. 🔥 SEKARANG OTOMATIS: Menghitung total data dari tabel pengajuan_surat
+        // 3. Menghitung total data dari tabel pengajuan_surat secara otomatis
         $totalSurat = \Illuminate\Support\Facades\DB::table('pengajuan_surat')->count() ?? 0; 
 
         return [

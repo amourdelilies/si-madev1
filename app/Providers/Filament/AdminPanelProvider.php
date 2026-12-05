@@ -27,10 +27,13 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('SI-MADE Desa')
-            ->font('Plus Jakarta Sans')
+            ->renderHook(
+                'panels::head.end',
+                fn (): string => '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>body,.fi-body,input,select,textarea,button{font-family:Poppins,sans-serif !important}h1,h2,h3,.fi-header-heading{font-family:"Plus Jakarta Sans",sans-serif !important}</style>'
+            )
             ->login()
             ->colors([
-                'primary' => Color::Sky,
+                'primary' => Color::Emerald,
                 'gray' => Color::Slate,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')

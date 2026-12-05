@@ -24,7 +24,9 @@ class PendudukResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Informasi Identitas')->schema([
+                Forms\Components\Section::make('Informasi Identitas')
+                    ->icon('heroicon-o-identification')
+                    ->schema([
                     Forms\Components\TextInput::make('nik')
                         ->label('NIK (Nomor Induk Kependudukan)')
                         ->required()
@@ -48,7 +50,9 @@ class PendudukResource extends Resource
                         ->maxLength(20),
                 ])->columns(2),
 
-                Forms\Components\Section::make('Data Kelahiran & Profil')->schema([
+                Forms\Components\Section::make('Data Kelahiran & Profil')
+                    ->icon('heroicon-o-user')
+                    ->schema([
                     Forms\Components\TextInput::make('tempat_lahir')
                         ->required(),
                         
@@ -83,15 +87,19 @@ class PendudukResource extends Resource
                         ->default(true),
                 ])->columns(2),
 
-                Forms\Components\Section::make('Alamat')->schema([
+                Forms\Components\Section::make('Alamat')
+                    ->icon('heroicon-o-map-pin')
+                    ->schema([
                     Forms\Components\Textarea::make('alamat')
                         ->required()
                         ->placeholder('Tulis alamat lengkap beserta jalan/rt/rw')
                         ->columnSpanFull(),
                 ]),
 
-               // 🌟 FIX: Hanya memunculkan tombol aksi tanpa langsung menampilkan gambar di halaman
-               Forms\Components\Section::make('Berkas Digital Warga')->schema([
+               // Hanya memunculkan tombol aksi tanpa langsung menampilkan gambar di halaman
+               Forms\Components\Section::make('Berkas Digital Warga')
+                   ->icon('heroicon-o-folder-open')
+                   ->schema([
                 Forms\Components\Placeholder::make('foto_preview')
                     ->label('Aksi Berkas Dokumen Warga')
                     ->content(function ($record) {
@@ -110,8 +118,10 @@ class PendudukResource extends Resource
                         if ($ktpViewUrl) {
                             $htmlOutput .= "
                                 <div class='flex items-center justify-between border border-gray-200 p-3 rounded-xl bg-gray-50/50 shadow-sm'>
-                                    <div class='flex items-center space-x-2'>
-                                        <span class='text-base'></span>
+                                    <div class='flex items-center space-x-2.5'>
+                                        <svg class='w-5 h-5 text-emerald-700 shrink-0' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.8' stroke='currentColor'>
+                                            <path stroke-linecap='round' stroke-linejoin='round' d='M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z' />
+                                        </svg>
                                         <span class='text-sm font-medium text-gray-700'>Dokumen Foto KTP</span>
                                     </div>
                                     <div class='flex gap-2'>
@@ -136,8 +146,10 @@ class PendudukResource extends Resource
                         if ($kkViewUrl) {
                             $htmlOutput .= "
                                 <div class='flex items-center justify-between border border-gray-200 p-3 rounded-xl bg-gray-50/50 shadow-sm'>
-                                    <div class='flex items-center space-x-2'>
-                                        <span class='text-base'></span>
+                                    <div class='flex items-center space-x-2.5'>
+                                        <svg class='w-5 h-5 text-emerald-700 shrink-0' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.8' stroke='currentColor'>
+                                            <path stroke-linecap='round' stroke-linejoin='round' d='M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75' />
+                                        </svg>
                                         <span class='text-sm font-medium text-gray-700'>Dokumen Kartu Keluarga (KK)</span>
                                     </div>
                                     <div class='flex gap-2'>
@@ -170,7 +182,7 @@ class PendudukResource extends Resource
     {
         return $table
             ->columns([
-                // 🌟 FIX FOTO TABEL: Membaca kolom foto_ktp untuk pratinjau lingkaran kecil di tabel admin
+                // Kolom tabel penduduk admin
             
                 Tables\Columns\TextColumn::make('nik')
                     ->label('NIK')

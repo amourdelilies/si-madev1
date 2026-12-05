@@ -120,7 +120,7 @@
         <p style="margin-top: 20px;">Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya dan penuh tanggung jawab.</p>
     </div>
 
-    <!-- 🌟 SIGNATURE BLOCK DENGAN INTEGRASI TTE DIGITAL QR CODE -->
+    <!-- SIGNATURE BLOCK DENGAN INTEGRASI TTE DIGITAL QR CODE -->
     <div class="tanda-tangan">
         <p>Badung, {{ $tanggal_cetak }}</p>
         <p style="font-weight: bold; margin-bottom: 5px;">Kepala Desa Badung</p>

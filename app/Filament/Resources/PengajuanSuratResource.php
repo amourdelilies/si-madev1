@@ -66,13 +66,27 @@ class PengajuanSuratResource extends Resource
                                                 $downloadUrl = e(route('dokumen.pengajuan.bukti', ['pengajuan' => $record->id, 'key' => $key, 'download' => 1]));
 
                                                 return "
-                                                    <div style='background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 12px;'>
-                                                        <div style='font-weight: 700; font-size: 0.75rem; color: #4b5563; letter-spacing: 0.05em; text-transform: uppercase;'>
-                                                            {$safeLabel}
+                                                    <div style='background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;'>
+                                                        <div style='display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.75rem; color: #374151; letter-spacing: 0.04em; text-transform: uppercase;'>
+                                                            <svg style='width: 16px; height: 16px; color: #059669; flex-shrink: 0;' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='currentColor'>
+                                                                <path stroke-linecap='round' stroke-linejoin='round' d='m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13' />
+                                                            </svg>
+                                                            <span>{$safeLabel}</span>
                                                         </div>
-                                                        <div style='margin-top: 8px; display: flex; gap: 12px;'>
-                                                            <a href='{$viewUrl}' target='_blank' rel='noopener' style='display: inline-block; padding: 4px 12px; background-color: #3b82f6; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Lihat Dokumen</a>
-                                                            <a href='{$downloadUrl}' style='display: inline-block; padding: 4px 12px; background-color: #10b981; color: #ffffff; font-size: 0.75rem; font-weight: 700; border-radius: 6px; text-decoration: none;'>Unduh Dokumen</a>
+                                                        <div style='display: flex; gap: 8px;'>
+                                                            <a href='{$viewUrl}' target='_blank' rel='noopener' style='display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background-color: #ffffff; border: 1px solid #d1d5db; color: #374151; font-size: 0.75rem; font-weight: 600; border-radius: 8px; text-decoration: none;'>
+                                                                <svg style='width: 14px; height: 14px;' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='currentColor'>
+                                                                    <path stroke-linecap='round' stroke-linejoin='round' d='M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z' />
+                                                                    <path stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z' />
+                                                                </svg>
+                                                                Lihat
+                                                            </a>
+                                                            <a href='{$downloadUrl}' style='display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background-color: #059669; color: #ffffff; font-size: 0.75rem; font-weight: 600; border-radius: 8px; text-decoration: none;'>
+                                                                <svg style='width: 14px; height: 14px;' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='currentColor'>
+                                                                    <path stroke-linecap='round' stroke-linejoin='round' d='M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3' />
+                                                                </svg>
+                                                                Unduh
+                                                            </a>
                                                         </div>
                                                     </div>
                                                 ";

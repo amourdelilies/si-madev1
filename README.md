@@ -2,8 +2,8 @@
 
 **SI-MADE** adalah platform layanan administrasi dan manajemen sumber daya desa berbasis web yang menghubungkan **Portal Mandiri Warga** dengan **Panel Perangkat Desa** secara terintegrasi, aman, dan transparan.
 
-🔗 **Live Production Demo:** [https://si-madev1.vercel.app](https://si-madev1.vercel.app)  
-📘 **Dokumentasi Teknis Lengkap:** [DOKUMENTASI_SISTEM.md](./DOKUMENTASI_SISTEM.md)
+- **Live Production Demo:** [https://si-madev1.vercel.app](https://si-madev1.vercel.app)
+- **Dokumentasi Teknis Lengkap:** [DOKUMENTASI_SISTEM.md](./DOKUMENTASI_SISTEM.md)
 
 ---
 
@@ -40,7 +40,7 @@
 | **Backend Framework** | Laravel 12 (PHP 8.4) |
 | **Portal Interaktif Warga** | Laravel Livewire 3 + Alpine.js |
 | **Panel Admin Desa** | Filament Panel v3 |
-| **Styling & UI** | Tailwind CSS v4 (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) |
+| **Styling & UI** | Tailwind CSS v4 (`Plus Jakarta Sans` & `Poppins`) + Heroicons SVG |
 | **Generator Dokumen & QR** | `barryvdh/laravel-dompdf` & `simplesoftwareio/simple-qrcode` |
 | **Cloud Hosting & Database** | Vercel Serverless (`vercel-php@0.8.0`) + TiDB Cloud Serverless MySQL (TLS/SSL) |
 | **Pengujian Otomatis** | PHPUnit 12 (Feature & Security Test Suite) |
@@ -54,8 +54,7 @@
 - **Password**: `Warga123!`
 
 ### Panel Admin Desa (`/admin/login`)
-- **Email**: `admin.demo@desa.id`
-- **Password**: `admin12345`
+Kredensial admin tidak dipublikasikan. Untuk instalasi lokal, akun admin dibuat otomatis oleh seeder menggunakan nilai `ADMIN_INITIAL_EMAIL` dan `ADMIN_INITIAL_PASSWORD` pada file `.env`.
 
 ---
 

@@ -84,19 +84,19 @@ Forms\Components\TextInput::make('keterangan_program')
 ->placeholder('Contoh: BLT Pangan Tahap II / Bantuan Poktan 2026')
 ->nullable(),
 
-// 📸 Dokumentasi Pihak Desa
+// Dokumentasi Pihak Desa
 Forms\Components\FileUpload::make('foto_penyerahan_desa')
     ->label('Bukti Penyerahan oleh Perangkat Desa')
-    ->disk('public') // 🟢 WAJIB TAMBAHKAN INI
+    ->disk('public')
     ->directory('dokumentasi-lumbung/desa')
     ->image()
     ->maxSize(2048)
     ->nullable(),
 
-// 📸 Dokumentasi Pihak Warga
+// Dokumentasi Pihak Warga
 Forms\Components\FileUpload::make('foto_penerimaan_warga')
     ->label('Bukti Penerimaan oleh Warga')
-    ->disk('public') // 🟢 WAJIB TAMBAHKAN INI
+    ->disk('public')
     ->directory('dokumentasi-lumbung/warga')
     ->image()
     ->maxSize(2048)

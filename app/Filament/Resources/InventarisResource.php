@@ -26,6 +26,7 @@ class InventarisResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Identitas & Spesifikasi Aset')
+                    ->icon('heroicon-o-tag')
                     ->schema([
                         Forms\Components\TextInput::make('kode_barang')
                             ->required()
@@ -43,6 +44,7 @@ class InventarisResource extends Resource
                     ])->columns(2),
 
                 Forms\Components\Section::make('Manajemen Kuantitas & Lokasi')
+                    ->icon('heroicon-o-archive-box')
                     ->schema([
                         Forms\Components\TextInput::make('jumlah')
                             ->numeric()
@@ -59,7 +61,8 @@ class InventarisResource extends Resource
                             ->label('Lokasi Penyimpanan'),
                     ])->columns(3),
 
-                Forms\Components\Section::make(' Manajemen Pengadaan & Penanggung Jawab')
+                Forms\Components\Section::make('Manajemen Pengadaan & Penanggung Jawab')
+                    ->icon('heroicon-o-shield-check')
                     ->schema([
                         Forms\Components\TextInput::make('penanggung_jawab')
                             ->required()
@@ -116,7 +119,7 @@ class InventarisResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                     
-                    // 🖨️ BULK PRINT ACTION
+                    // BULK PRINT ACTION
                     Tables\Actions\BulkAction::make('cetak_label_massal')
                         ->label('Cetak Label Pilihan')
                         ->icon('heroicon-o-printer')
